@@ -1,0 +1,39 @@
+try:
+    file = open("message.txt", "x")
+    file.close()
+    print("Succeeded: FILE CREATED SUCCESSFULLY!!")
+except FileExistsError:
+    print("Error: FILE ALREADY EXISTS!!")
+
+while True:
+    print("\n--- Simple Messaging App ---")
+    print("1. Send a Message")
+    print("2. View All Messages")
+    print("3. Exit the Program")
+
+    choice = input("Enter your Choice: ")
+
+    if choice == "1":
+        try:
+            message = input("Enter your Message: ")
+            file = open("message.txt", "a")
+            file.write(message + "\n")
+            file.close()
+        except:
+            print("Error Writing Message")
+
+    elif choice == "2":
+        try:
+            file = open("message.txt", "r")
+            print("\n--- Messages ---")
+            print(file.read())
+            file.close()
+        except:
+            print("Error Reading File")
+
+    elif choice == "3":
+        print("Thank you... Goodbye...")
+        break
+
+    else:
+        print("Invalid Choice... Try Again")
